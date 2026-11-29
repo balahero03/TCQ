@@ -123,6 +123,11 @@ body {
   --m-section-y: 64px;
 }
 @media (max-width: 768px) {
+  /* Smaller body copy so the larger headings lead */
+  :root {
+    --fs-body: 0.9rem;
+    --fs-body-sm: 0.8rem;
+  }
   .m-eyebrow {
     gap: 0.85rem !important;
     margin-bottom: 1rem !important;
@@ -133,7 +138,7 @@ body {
     letter-spacing: 0.25em !important;
   }
   .m-title {
-    font-size: clamp(2.1rem, 9.5vw, 2.6rem) !important;
+    font-size: clamp(2.7rem, 12.5vw, 3.6rem) !important;
     line-height: 1.05 !important;
     letter-spacing: -0.03em !important;
   }

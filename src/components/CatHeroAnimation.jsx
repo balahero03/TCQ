@@ -1,8 +1,22 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
+// The drawing only fills the middle of its 663x650 canvas. On phones the
+// viewBox is cropped to the artwork so it stays visible at a small size.
+const PHONE = '(max-width: 768px)';
+const FULL_BOX = '0 0 663.19 650';
+const CROPPED_BOX = '125 160 430 430';
+
 export default function CatHeroAnimation() {
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE);
+    const on = (e) => setPhone(e.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   return (
-    <svg viewBox="0 0 663.19 650" className="hero-cat-backdrop-svg" preserveAspectRatio="xMidYMid meet">
+    <svg viewBox={phone ? CROPPED_BOX : FULL_BOX} className="hero-cat-backdrop-svg" preserveAspectRatio="xMidYMid meet">
   <g id="Layer_3" data-name="Layer 3">
     <motion.path className="cls-1" fill="none" stroke="#D58F6B" strokeWidth="1.5" d="M426.1,481.52c-1.77-1.23-23.15-8.31-21.1-7.87,3.35.72,13.52,5.41,13.66,4.92,1.84-6.72,10.89-11.45,11.96-11.79,3.5-1.09,9.84.16,13.36,1.6,3.26,1.33,4.22,3.92,5.72,6.16.62.93-12.9,7.15-23.6,6.98Z" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 3, ease: 'easeInOut', delay: 1.2 }} />
     <motion.path className="cls-2" fill="none" stroke="#D58F6B" strokeWidth="0.75" d="M402.32,291.54c5.66-4.82,15.44-7.74,17.17-8.15" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 3, ease: 'easeInOut', delay: 1.2 }} />

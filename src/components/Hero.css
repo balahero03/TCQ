@@ -338,15 +338,19 @@
     display: block;
   }
 
-  /* Display cat backdrop on mobile */
+  /* Cat drawing on mobile: small, full strength, level with the headline. */
   .hero-cat-backdrop {
     display: block !important;
-    width: 90%;
-    right: -5%;
-    bottom: -5%;
-    opacity: 0.25; /* Act as a watermark behind the text */
-    z-index: 0;
+    top: 168px;
+    right: 6vw;
+    bottom: auto;
+    width: clamp(110px, 31vw, 135px);
+    opacity: 1;
+    overflow: visible;
+    z-index: 3;
   }
+  .hero-cat-backdrop-svg { overflow: visible; }
+  .hero-cat-fade { display: none; }
 
   /* Expand Hero section layout on mobile */
   .hero-section {
@@ -355,7 +359,7 @@
   }
 
   .hero-main {
-    padding: 20px 6vw 48px;
+    padding: 12px 6vw 32px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -406,14 +410,14 @@
   }
 
   .hero-heading-making {
-    font-size: clamp(2.3rem, 10.5vw, 3.2rem);
+    font-size: clamp(2.8rem, 13vw, 3.9rem);
     font-weight: 700;
     line-height: 1.05;
     display: inline-block;
   }
 
   .hero-heading-curiosity {
-    font-size: clamp(2.1rem, 9.5vw, 3rem);
+    font-size: clamp(2.6rem, 12vw, 3.6rem);
     font-weight: 400;
     font-family: 'Newsreader', Georgia, serif;
     font-style: italic;
@@ -425,11 +429,11 @@
   }
 
   .hero-heading-social {
-    font-size: clamp(2.3rem, 10.5vw, 3.2rem);
+    font-size: clamp(2.8rem, 13vw, 3.9rem);
     font-weight: 700;
     line-height: 1.05;
     display: inline-block;
-    margin-top: 0 !important;
+    margin-top: -0.22em !important;
     width: 100%;
   }
 
@@ -439,9 +443,9 @@
     flex-direction: column;
     margin-top: 0;
     width: 100%;
-    padding: 1.5rem 1.35rem;
+    padding: 1rem 1rem 1.1rem;
     box-sizing: border-box;
-    border-radius: 20px;
+    border-radius: 16px;
     background: rgba(255, 255, 255, 0.55);
     border: 1.5px solid rgba(213, 143, 107, 0.3);
     backdrop-filter: blur(14px);
@@ -472,16 +476,17 @@
   }
 
   .hero-paragraph {
-    font-size: var(--fs-body);
-    line-height: 1.65;
+    font-size: 0.9rem;
+    line-height: 1.55;
     text-align: left;
     color: #5a3e3e;
   }
 
   .hero-button-container {
     width: 100%;
-    margin-top: 1.5rem;
+    margin-top: 1rem;
     padding: 0;
+    gap: 0.6rem;
     flex-direction: column;
     justify-content: flex-start;
     position: relative;
@@ -493,8 +498,8 @@
     width: 100%;
     max-width: 100%;
     justify-content: center;
-    padding: 14px 28px;
-    font-size: 0.95rem;
+    padding: 11px 22px;
+    font-size: 0.85rem;
     border-radius: 100px;
     background-color: #382525;
     color: #FAF3E6;
@@ -505,8 +510,8 @@
     width: 100%;
     max-width: 100%;
     justify-content: center;
-    padding: 13px 28px;
-    font-size: 0.95rem;
+    padding: 10px 22px;
+    font-size: 0.85rem;
     border-radius: 100px;
   }
 }

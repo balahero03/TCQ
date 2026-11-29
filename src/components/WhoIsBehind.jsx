@@ -371,7 +371,7 @@ function OrganicTimeline() {
               >
                 <div className="content-inner">
                   {/* Bold Year Number Accent */}
-                  <div style={{
+                  <div className="node-year-big" style={{
                     fontSize: 'clamp(3rem, 5vw, 4.5rem)',
                     fontWeight: 900,
                     background: 'linear-gradient(135deg, #382525 30%, #D58F6B 100%)',
@@ -895,6 +895,7 @@ export default function WhoIsBehind() {
         }
 
         .organic-image-mobile { display: none; }
+        @media (max-width: 768px) { .node-year-big { display: none !important; } }
 
         /* On mobile the path collapses — hide the side image, scale down cards & nodes, enforce left/right side spacing */
         @media (max-width: 768px) {

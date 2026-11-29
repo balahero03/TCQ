@@ -181,7 +181,7 @@ export default function WhatIsTCQ() {
           /* Heading block: no half-screen band, same gutter as every section */
           .tcq-top-band {
             min-height: 0;
-            padding: var(--m-section-y) var(--m-gutter) 1.5rem;
+            padding: var(--m-section-y) var(--m-gutter) 1.25rem;
             border-bottom: none;
           }
           .tcq-heading > span { margin-top: 0 !important; }
@@ -189,20 +189,26 @@ export default function WhatIsTCQ() {
           .tcq-bottom-band {
             grid-template-columns: 1fr;
           }
+          /* One spacing unit (1.25rem) between every block, one line-height */
           .tcq-content-col {
             border-right: none;
-            padding: 0 var(--m-gutter) 2rem;
-            line-height: 1.7;
+            padding: 0 var(--m-gutter) 1.25rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
           }
           .tcq-content-col:last-child { padding-bottom: var(--m-section-y); }
-          .tcq-content-col--intro { gap: 1rem; }
-          .tcq-content-col p.lead { font-size: 1.25rem; margin-bottom: 1.25rem; }
-          .tcq-ask-list { margin-left: 1.1rem; }
-          .tcq-ask-list li { padding-bottom: 0.75rem; }
+          .tcq-content-col--intro { gap: 1.25rem; }
+          .tcq-content-col p { margin: 0 0 1.25rem; }
+          .tcq-content-col p:last-of-type { margin-bottom: 0; }
+          .tcq-content-col p.lead { font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.9rem; }
+          .tcq-ask-list { margin-left: 1.1rem; line-height: 1.6; }
+          .tcq-ask-list li { padding-bottom: 0.6rem; }
+          .tcq-ask-list li:last-child { padding-bottom: 0; }
           .tcq-content-col--intro > p {
-            padding-bottom: 2rem;
+            padding-bottom: 1.25rem;
             border-bottom: 1px solid rgba(56,37,37,0.08);
           }
+          .tcq-stats-strip { margin-top: 1.25rem; padding-top: 1.25rem; }
           /* Stats: three equal, centred columns */
           .tcq-stats-strip {
             display: grid;

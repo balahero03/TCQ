@@ -587,6 +587,15 @@
   .wr-photos--row .wr-frame { width: clamp(170px, min(40vh, 62vw), 300px); }
   .wr-photos--grid .wr-frame { width: clamp(150px, min(38vh, 52vw), 260px); }
 
+  /* Writes: caption below the photos, at the right end where the reel starts */
+  .wr-event[data-layout='grid'] .wr-caption {
+    order: 0;
+    align-self: flex-end;      /* under the rightmost card: where this reel starts */
+    width: clamp(150px, 52vw, 260px);  /* same width as a card, so edges line up */
+    max-width: none;
+    margin-top: 0.4rem;
+  }
+
   /* Caption Tab on Mobile */
   .wr-caption {
     width: 100%;
