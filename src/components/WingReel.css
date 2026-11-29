@@ -359,8 +359,13 @@
   width: clamp(170px, min(44vh, 22vw), 340px);
   aspect-ratio: 4 / 5;
 }
-/* Writes travels right-to-left, so its caption sits at the end seen first. */
-.wr-event[data-layout='grid'] .wr-caption { order: -1; align-self: flex-end; }
+/* Writes travels right-to-left, so its caption sits under the rightmost card
+   (the one seen first), below the photos like every other wing, and as wide as
+   a card so their edges line up. */
+.wr-event[data-layout='grid'] .wr-caption {
+  align-self: flex-end;
+  width: clamp(170px, min(44vh, 22vw), 340px);
+}
 
 /* ── Photo frame ── */
 .wr-frame {

@@ -87,6 +87,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
+      className="ctf-section"
       style={{
         position: 'relative',
         overflow: 'hidden',
@@ -259,6 +260,28 @@ export default function Contact() {
             gap: 2.5rem;
           }
         }
+
+        /* Phones: sizes scale with the screen HEIGHT (svh) so the whole footer
+           always fits one screen, and fill it with no loose gaps. */
+        @media (max-width: 768px) {
+          .ctf-section { min-height: 100svh !important; justify-content: space-evenly !important; }
+          .ctf-cta { padding: clamp(1rem, 3.5svh, 2rem) var(--ctf-gutter) clamp(0.6rem, 1.5svh, 1rem) !important; }
+          .ctf-cta-title { font-size: clamp(2.2rem, 6.6svh, 3.5rem) !important; }
+          .ctf-cta-sub { font-size: clamp(0.8rem, 1.9svh, 0.95rem) !important; margin-top: clamp(0.5rem, 1.4svh, 0.9rem) !important; line-height: 1.5 !important; }
+          .ctf-cta .outline-btn { margin-top: clamp(0.8rem, 2.2svh, 1.3rem) !important; padding: 0.6rem 1.4rem; font-size: clamp(0.7rem, 1.7svh, 0.8rem); }
+          .ctf-marquee-wrap { padding: clamp(0.3rem, 1svh, 0.6rem) 0; }
+          .ctf-marquee-item { font-size: clamp(0.85rem, 2svh, 1.05rem); }
+          .ctf-row, .ctf-bottom {
+            --ctf-fs: clamp(0.8rem, 2.15svh, 1rem);
+            --ctf-fs-sm: clamp(0.62rem, 1.5svh, 0.75rem);
+            --ctf-gap: clamp(0.3rem, 0.9svh, 0.55rem);
+          }
+          .ctf-row { gap: clamp(0.9rem, 2.4svh, 1.4rem); padding-top: clamp(0.8rem, 2svh, 1.4rem); padding-bottom: clamp(0.8rem, 2svh, 1.4rem); }
+          .ctf-col-label { margin-bottom: clamp(0.4rem, 1.1svh, 0.7rem); letter-spacing: 0.25em; }
+          .ctf-bottom { padding-top: clamp(0.6rem, 1.5svh, 1rem) !important; padding-bottom: clamp(0.6rem, 1.5svh, 1rem) !important; }
+          .ctf-social svg { width: clamp(18px, 2.8svh, 22px); height: clamp(18px, 2.8svh, 22px); }
+          .ctf-row [style*="gap: 1.5rem"] { gap: 1.2rem !important; }
+        }
       `}</style>
 
       {/* ── Ambient floating glow orbs ── */}
@@ -301,6 +324,7 @@ export default function Contact() {
 
       {/* ════════ HERO CTA — head of the footer ════════ */}
       <div
+        className="ctf-cta"
         style={{
           position: 'relative',
           zIndex: 2,
@@ -312,6 +336,7 @@ export default function Contact() {
         }}
       >
         <motion.h2
+          className="ctf-cta-title"
           variants={letterContainer}
           initial="hidden"
           whileInView="visible"
@@ -350,6 +375,7 @@ export default function Contact() {
         </motion.h2>
 
         <motion.p
+          className="ctf-cta-sub"
           variants={fadeUp}
           custom={6}
           initial="hidden"
