@@ -12,6 +12,7 @@ export default function Hero({ logoLanded }) {
   const ref = useRef(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const startDelay = 500;
+  const TICKETS_URL = 'https://www.lnk.bio/tcq_india';
 
   // Smooth-scroll to a section by id, closing the mobile menu if open.
   const scrollToSection = (id) => {
@@ -101,6 +102,9 @@ export default function Hero({ logoLanded }) {
             animationDuration={0.3}
           />
         </motion.nav>
+        <a href={TICKETS_URL} target="_blank" rel="noopener noreferrer" className="book-tickets-btn">
+          Book tickets
+        </a>
         <button
           className="mobile-menu-btn"
           onClick={() => setIsMobileMenuOpen(true)}
@@ -147,6 +151,7 @@ export default function Hero({ logoLanded }) {
             <a href={`/${EXPLORE_PAGE.slug}`} className="mobile-menu-link">Explore</a>
             <a href="#collaborate" className="mobile-menu-link" onClick={(e) => { e.preventDefault(); scrollToSection('collaborate'); }}>Collaborate</a>
             <a href="#contact" className="mobile-menu-link" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }}>Contact</a>
+            <a href={TICKETS_URL} target="_blank" rel="noopener noreferrer" className="book-tickets-btn book-tickets-btn--menu">Book tickets</a>
           </motion.div>
         )}
       </AnimatePresence>
